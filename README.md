@@ -2,7 +2,7 @@
 
 webcpp::document brings JavaScript programmers the wonders of C++ without the risks of C++.
 
-document is a header-only JSON document for C++20, one of the libraries of
+document is a header-only JSON document for C++23, one of the libraries of
 [webcpp](https://github.com/webcpporg/webcpp), whose behaviour is JavaScript's: what `JSON.parse`,
 property access, assignment, `delete`, the array methods and `JSON.stringify` do in JavaScript,
 document does in C++, with the same key order and the same text out, so that a JavaScript peer and

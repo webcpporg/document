@@ -41,13 +41,13 @@ struct canonical_traits : wd::default_traits {
 
 /** Prints a document's text, or the error that made none. */
 template <class Traits>
-void print(std::string_view label, const wd::result<wd::basic_document<Traits>>& made) {
+void print_result(std::string_view label, const wd::result<wd::basic_document<Traits>>& made) {
     std::cout << label << ": " << (made.has_value() ? made->stringify() : made.error().message())
               << '\n';
 }
 
 /** Prints the outcome of a write: ok, or its error. */
-void print(std::string_view label, const wd::result<void>& r) {
+void print_result(std::string_view label, const wd::result<void>& r) {
     std::cout << label << ": " << (r.has_value() ? "ok" : r.error().message()) << '\n';
 }
 
@@ -67,9 +67,9 @@ void read(std::string_view label, const wd::result<T>& r) {
 bool order() {
     // tag::order[]
     constexpr std::string_view text = R"({"b":1,"2":2,"a":3,"1":4,"01":5})";
-    print("javascript_order", wd::parse(text));
-    print("insertion_order ", wd::parse<insertion_traits>(text));
-    print("sorted          ", wd::parse<canonical_traits>(text));
+    print_result("javascript_order", wd::parse(text));
+    print_result("insertion_order ", wd::parse<insertion_traits>(text));
+    print_result("sorted          ", wd::parse<canonical_traits>(text));
 
     // An index key erased and created again goes back among the indices; any other key, last.
     wd::result<wd::document> made = wd::parse(text);
@@ -77,7 +77,7 @@ bool order() {
         !made->root().erase("1") || !(*made)["1"].set(7)) {
         return false;
     }
-    print("erased, created ", made);
+    print_result("erased, created ", made);
     // end::order[]
     return true;
 }
@@ -102,8 +102,8 @@ bool strings() {
     // A lone surrogate: kept by UTF-16 and written as JSON.stringify writes it; refused by UTF-8.
     constexpr std::array<char16_t, 1> lone{0xD800};
     const std::u16string_view surrogate(lone.data(), lone.size());
-    print("UTF-16 set", (*utf16)[2].set(surrogate));
-    print("UTF-8 set ", (*utf8)[2].set(surrogate));
+    print_result("UTF-16 set", (*utf16)[2].set(surrogate));
+    print_result("UTF-8 set ", (*utf8)[2].set(surrogate));
     std::cout << "UTF-16 writes: " << (*utf16)[2].stringify() << '\n';
     // end::strings[]
     return true;
@@ -126,9 +126,9 @@ bool dates() {
     std::cout << "ms since the epoch: " << (at ? at->time_since_epoch().count() : 0) << '\n';
 
     const wd::date_ms last{std::chrono::milliseconds{8'640'000'000'000'000}};
-    print("set the last date", (*plain)["last"].set(last));
-    print("set one ms later ", (*plain)["later"].set(last + std::chrono::milliseconds{1}));
-    print("written", plain);
+    print_result("set the last date", (*plain)["last"].set(last));
+    print_result("set one ms later ", (*plain)["later"].set(last + std::chrono::milliseconds{1}));
+    print_result("written", plain);
     // end::dates[]
     return true;
 }
@@ -150,9 +150,9 @@ bool bytes() {
         !base64->root().set(view) || !base64url->root().set(view) || !js->root().set(view)) {
         return false;
     }
-    print("base64          ", base64);
-    print("base64url       ", base64url);
-    print("javascript_bytes", js);
+    print_result("base64          ", base64);
+    print_result("base64url       ", base64url);
+    print_result("javascript_bytes", js);
 
     // revive_bytes turns text of the bytes policy back into bytes.
     wd::parse_options revive;

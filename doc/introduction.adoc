@@ -131,7 +131,7 @@ writes for the same operations.
 [#document-requirements]
 === Requirements
 
-* *A {cpp}20 compiler.* document's tests and examples are built and run natively with Clang and
+* *A {cpp}23 compiler.* document's tests and examples are built and run natively with Clang and
   GCC, on emscripten under node, and for wasm32-wasip2 and wasm32-wasip3 with the Clang of
   wasi-sdk, under wasmtime (<<document-testing>>).
 * *Boost 1.92 or newer:* Interprocess for the image's heap and its offsets, MultiIndex for the

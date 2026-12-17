@@ -13,7 +13,7 @@
 :attribute-missing: warn
 
 webcpp::document brings JavaScript programmers the wonders of {cpp} without the risks of {cpp}. It is
-a header-only JSON document for {cpp}20, one of the libraries of
+a header-only JSON document for {cpp}23, one of the libraries of
 https://github.com/webcpporg/webcpp[webcpp], whose behaviour is JavaScript's: what `JSON.parse`,
 property access, assignment, `delete`, the array methods and `JSON.stringify` do in JavaScript,
 document does in {cpp}, with the same key order and the same text out, so that a JavaScript peer
