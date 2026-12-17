@@ -266,7 +266,7 @@ std::vector<row> corpus_rows() {
         records += '\x1e';
         records += text;
         records += '\n';
-        if (text.find('\n') == std::string::npos) {
+        if (!text.contains('\n')) {
             on_lines.push_back(written);
             per_line += text;
             per_line += "\r\n";
@@ -307,7 +307,7 @@ std::vector<row> pair_rows() {
         rows.push_back(make_row(options_of(concatenated, stop), spliced(a, "\n", b, ""), both));
         rows.push_back(
             make_row(options_of(rfc7464, skip), spliced("\x1e" + a, "\n\x1e", b, "\n"), both));
-        if (a.find('\n') == std::string::npos && b.find('\n') == std::string::npos) {
+        if (!a.contains('\n') && !b.contains('\n')) {
             rows.push_back(make_row(options_of(lines, skip), spliced(a, "\r\n", b, ""), both));
         }
     }

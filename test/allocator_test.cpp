@@ -880,7 +880,7 @@ void interprocess_failure_is_capacity() {
     });
     capacity_until_it_fits(failing,
                            [&] { return error_of(wd::parse(json, wd::parse_options(), alloc)); });
-    capacity_until_it_fits(failing, [&]() -> boost::system::error_code {
+    capacity_until_it_fits(failing, [&] -> boost::system::error_code {
         wd::pmr::parser p(wd::parse_options(), alloc);
         if (const auto added = p.on("$.list[*]", [](const auto&, wd::path_view) {}); !added) {
             return added.error();
@@ -892,7 +892,7 @@ void interprocess_failure_is_capacity() {
         }
         return error_of(p.finish());
     });
-    capacity_until_it_fits(failing, [&]() -> boost::system::error_code {
+    capacity_until_it_fits(failing, [&] -> boost::system::error_code {
         auto d = wd::from_image(source->image(), alloc);
         if (!d.has_value()) {
             return d.error();
@@ -902,7 +902,7 @@ void interprocess_failure_is_capacity() {
         }
         return (*d)["o"][key].set(members).error();
     });
-    capacity_until_it_fits(failing, [&]() -> boost::system::error_code {
+    capacity_until_it_fits(failing, [&] -> boost::system::error_code {
         auto d = wd::from_image(source->image(), alloc);
         if (!d.has_value()) {
             return d.error();
@@ -912,7 +912,7 @@ void interprocess_failure_is_capacity() {
                    *d, [&out](std::string_view piece) { out.append(piece); }, 10, 1U << 20U)
             .error();
     });
-    capacity_until_it_fits(failing, [&]() -> boost::system::error_code {
+    capacity_until_it_fits(failing, [&] -> boost::system::error_code {
         auto d = wd::from_image(source->image(), alloc);
         if (!d.has_value()) {
             return d.error();

@@ -91,7 +91,7 @@ concept output = requires(Out& out, std::string_view text) {
 template <class Allocate>
 result<void> allocating(Allocate&& allocate) {
     return unless_allocation_fails(
-        [&]() -> result<void> {
+        [&] -> result<void> {
             std::forward<Allocate>(allocate)();
             return {};
         },

@@ -204,9 +204,9 @@ json::object built_with() {
     json::object meta;
 #ifdef __apple_build_version__
     meta["compiler"] = "Apple clang " __clang_version__;
-#elif defined(__clang_version__)
+#elifdef __clang_version__
     meta["compiler"] = "clang " __clang_version__;
-#elif defined(__GNUC__)
+#elifdef __GNUC__
     meta["compiler"] = "gcc " __VERSION__;
 #else
     meta["compiler"] = "unknown";
@@ -217,7 +217,7 @@ json::object built_with() {
     meta["emscripten"] = std::to_string(__EMSCRIPTEN_MAJOR__) + "." +
                          std::to_string(__EMSCRIPTEN_MINOR__) + "." +
                          std::to_string(__EMSCRIPTEN_TINY__);
-#elif defined(__wasi__)
+#elifdef __wasi__
     meta["target"] = "wasi";
 #else
     meta["target"] = "native";
