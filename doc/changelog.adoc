@@ -16,6 +16,7 @@ of every version are on webcpp's index page.
 === Unreleased
 
 // tag::unreleased[]
+* Fixed shared WebAssembly builds with Boost.JSON and Boost.Charconv 1.93.
 * *Breaking change:* Changed `owned` and `external` into aliases of `basic_owned<>` and
   `basic_external<>`: a forward declaration `struct owned;` includes `<webcpp/document/storage.hpp>`
   instead.

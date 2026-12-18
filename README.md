@@ -2,7 +2,7 @@
 
 webcpp::document brings JavaScript programmers the wonders of C++ without the risks of C++.
 
-document is a header-only JSON document for C++20, one of the libraries of
+document is a header-only JSON document for C++23, one of the libraries of
 [webcpp](https://github.com/webcpporg/webcpp), whose behaviour is JavaScript's: what `JSON.parse`,
 property access, assignment, `delete`, the array methods and `JSON.stringify` do in JavaScript,
 document does in C++, with the same key order and the same text out, so that a JavaScript peer and
@@ -41,7 +41,7 @@ a page, a Worker or Node: `Document.parse`, `get`, `set`, `push`, `splice`, `str
 `getDecimal`, `keysInRange`, `image`, `Document.open`, `StreamParser` and `free`.
 
 `<webcpp/document.hpp>` includes every public header, whose names are in the namespace
-`webcpp::document`. document needs Boost 1.92 or newer (Interprocess, MultiIndex, Decimal, System,
+`webcpp::document`. document needs Boost 1.93 or newer (Interprocess, MultiIndex, Decimal, System,
 Charconv, which reads and writes doubles, and JSON's parser) and webcpp's configuration, config. It runs natively, on emscripten, on
 wasm32-wasip2 and on wasm32-wasip3.
 

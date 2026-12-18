@@ -27,10 +27,9 @@ path-constant HERE : . ;
 # Emscripten's libc and its allocator's locks need. Wasm Workers alone (without
 # -pthread) cannot link C++ exceptions in Emscripten 6.0.11: libc++abi's
 # fallback_malloc.o asks for pthread_mutex_lock, which that libc lacks.
-# Boost.JSON's definitions are compiled here too, with the same flags: an
-# object compiled without atomics cannot be linked into a shared memory, and
-# /webcpp//boost_json is built single-threaded (Jamroot), so its archive is
-# never opened.
+# <threading>multi propagates -pthread to Boost.JSON and Boost.Charconv
+# through /webcpp/document//document. Every object linked into shared
+# memory needs atomics, including the code that formats JSON numbers.
 #
 # The memory is fixed, 128 MiB, as growing a shared memory would make every
 # worker refresh its views of it; a full heap is then an error value, not an
@@ -38,9 +37,10 @@ path-constant HERE : . ;
 # builds and passes its tests with exception-handling=off too, where Boost's
 # handler is linked in. It is built into the build directory, where each
 # variant has a place of its own, and installed into the package from there.
-exe webcpp-document-shared-core : binding.cpp ../../../../tools/boost_json.cpp
-  : <toolset>emscripten:<cxxflags>"-pthread -sWASM_WORKERS"
-    <toolset>emscripten:<linkflags>"-pthread -sWASM_WORKERS"
+exe webcpp-document-shared-core : binding.cpp
+  : <threading>multi
+    <toolset>emscripten:<cxxflags>"-sWASM_WORKERS"
+    <toolset>emscripten:<linkflags>"-sWASM_WORKERS"
     <toolset>emscripten:<linkflags>"--bind"
     <toolset>emscripten:<linkflags>"-sMODULARIZE=1"
     <toolset>emscripten:<linkflags>"-sEXPORT_ES6=1"
