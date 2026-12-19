@@ -20,7 +20,6 @@
 
 namespace webcpp::document {
 
-struct parse_options;
 class literal;
 class object;
 class array;
