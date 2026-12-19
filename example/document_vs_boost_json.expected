@@ -6,7 +6,7 @@
   Boost.JSON: {"d":4,"b":2,"c":3}
 3. Exact numbers
   document:   [0.1000000000000000000000000000000001,1.2345678901234567890123e+22]
-  Boost.JSON: [1E-1,1.2345678901234568E22]
+  Boost.JSON: [1e-01,1.2345678901234568e+22]
 4. Array methods
   document:   unshift(0) -> 5; splice(1, 2, "x") removes [1,2]; a = [0,"x",3,4]
   Boost.JSON: no splice or unshift; insert and erase make the edit, without the removed values: a = [0,"x",3,4]
