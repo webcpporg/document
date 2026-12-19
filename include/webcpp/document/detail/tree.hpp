@@ -1021,7 +1021,7 @@ public:
         change c = start_change();
         return write(
             c,
-            [&]() -> result<void> {
+            [&] -> result<void> {
                 add_existing(c, *target, v, id == root_id);
                 return read_values(c);
             },
@@ -1055,7 +1055,7 @@ public:
         change c = start_change();
         if (const auto done = write(
                 c,
-                [&]() -> result<void> {
+                [&] -> result<void> {
                     id = add_member(c, object, key, next, v);
                     return read_values(c);
                 },
@@ -1083,7 +1083,7 @@ public:
         change c = start_change();
         if (const auto done = write(
                 c,
-                [&]() -> result<void> {
+                [&] -> result<void> {
                     if (const auto placed = place_members(c, object, members, next, added, true);
                         !placed.has_value()) {
                         return placed;
@@ -1187,7 +1187,7 @@ public:
         }
         const std::uint64_t added = v.size();
         change c = start_change();
-        const auto stage = [&]() -> result<void> {
+        const auto stage = [&] -> result<void> {
             for (std::uint64_t i = 0; i < remove; ++i) {
                 c.doomed.push_back(element_in(*nodes_of(), array, at + i)->id);
             }
@@ -1478,7 +1478,7 @@ private:
 
         /** Pushes `f` on the walk's stack; false when the allocator has no room for it. */
         [[nodiscard]] static bool push(stack_type& stack, const frame& f) noexcept {
-            return staging([&]() -> result<void> {
+            return staging([&] -> result<void> {
                        stack.push_back(f);
                        return {};
                    })
@@ -2028,7 +2028,7 @@ private:
     */
     template <class Stage, class Arrange>
     result<void> write(change& c, Stage&& stage, Arrange&& arrange) {
-        if (const auto planned = staging([&]() -> result<void> {
+        if (const auto planned = staging([&] -> result<void> {
                 if (const auto gathered = std::forward<Stage>(stage)(); !gathered.has_value()) {
                     return gathered;
                 }
@@ -2219,7 +2219,7 @@ private:
             return errc::capacity;
         }
         change c = start_change();
-        const auto stage = [&]() -> result<void> {
+        const auto stage = [&] -> result<void> {
             for (std::uint64_t i = 0; i < fill; ++i) {
                 add_element(c, array, length + i, nullptr);
             }

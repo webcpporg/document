@@ -378,7 +378,7 @@ basic_const_value<Traits, Storage>::concat(const T&... v) const noexcept
         return errc::type;
     }
     return detail::bad_alloc_as_capacity(
-        [&]() -> result<basic_document<Traits, detail::owned_of<Storage>>> {
+        [&] -> result<basic_document<Traits, detail::owned_of<Storage>>> {
             detail::concatenation<Traits, allocator_type> c(tree_ptr()->get_allocator());
             c.add_elements(*tree_ptr(), id);
             if constexpr (sizeof...(T) != 0) {

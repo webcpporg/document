@@ -205,7 +205,7 @@ using key_string = std::basic_string<char, std::char_traits<char>, rebound<A, ch
 */
 template <class A>
 std::optional<key_string<A>> hold_key(std::string_view key, const A& alloc) noexcept {
-    auto held = bad_alloc_as_capacity([&]() -> result<key_string<A>> {
+    auto held = bad_alloc_as_capacity([&] -> result<key_string<A>> {
         return key_string<A>(key.data(), key.size(), rebound<A, char>(alloc));
     });
     if (!held.has_value()) {
@@ -1158,7 +1158,7 @@ public:
         }
         const detail::tree_view<Traits>& from = *source.tree_ptr();
         auto* t = writable_tree();
-        return detail::bad_alloc_as_capacity([&]() -> result<void> {
+        return detail::bad_alloc_as_capacity([&] -> result<void> {
             const detail::assigned_members<Traits, allocator_type> members(from, *s, elements,
                                                                            t->get_allocator());
             return t->set_members(target->id, members.entries());
