@@ -16,30 +16,20 @@ of every version are on webcpp's index page.
 === Unreleased
 
 // tag::unreleased[]
-* Fixed shared WebAssembly builds with Boost.JSON and Boost.Charconv 1.93.
 * *Breaking change:* Changed `owned` and `external` into aliases of `basic_owned<>` and
-  `basic_external<>`: a forward declaration `struct owned;` includes `<webcpp/document/storage.hpp>`
-  instead.
-* Added allocators to the storages, `pmr::document` among them, holding the image and every
-  operation's working state.
-* Improved allocation failures: with exceptions, an allocator with no room, Boost.Interprocess's
-  among them, makes an operation return `errc::capacity`.
-* Added `finish_with`, which ends a parser's text with its last chunk or the whole text.
-* Added `quote`, which appends a string to a string of the caller's as `JSON.stringify` quotes it.
+`basic_external<>`, requiring `<webcpp/document/storage.hpp>` in place of forward declarations.
+* Added JSON documents with JavaScript key order, configurable storage types, handles, array
+methods and optional throwing operations.
+* Added allocator support including `pmr::document` for the image and temporary storage,
+returning `errc::capacity` on allocator exhaustion with exceptions enabled.
+* Added object and array views for standard algorithms and key-ordered queries.
+* Added bounded-memory parsing, selectors and serialization, including `finish_with` for the
+final input and `quote` for appending a JSON string with JavaScript escaping.
+* Added NDJSON, JSON text sequences, concatenated documents and integration with Asio, Cobalt
+and xactor.
+* Added one relocatable image per document with `reserve`, `shrink_to_fit` and `compact`, plus
+Asio readers and writers for sealed images in block pools.
+* Added reference-counted documents in shared memory with copy on write.
+* Added a JavaScript module with exact decimals, key ranges, images, streams and Workers.
+* Fixed shared WebAssembly builds with Boost.JSON and Boost.Charconv 1.93.
 // end::unreleased[]
-
-[#document-changelog-0-1-0]
-=== webcpp 0.1.0
-
-// tag::0.1.0[]
-* Added the library: a JSON document that behaves as JavaScript does.
-* Added traits that choose the stored types, and JavaScript's key order.
-* Added handles, array methods and JavaScript-style sugar that throws, compiled only with exceptions.
-* Added object and array views that the standard algorithms read, with key-ordered queries.
-* Added stringify, parse, and selectors that stream in bounded memory.
-* Added streams of documents: NDJSON, JSON text sequences, concatenated JSON, Asio, Cobalt and xactor.
-* Added one relocatable binary image per document, with reserve, shrink_to_fit and compact.
-* Added sealed images, and Asio readers and writers that open them in place in pools of blocks.
-* Added shared documents, reference counted over shared memory, with copy on write.
-* Added a JavaScript module: exact decimals, key ranges, images, streams and Workers.
-// end::0.1.0[]
