@@ -633,7 +633,7 @@ private:
     std::size_t feed(bool more, std::string_view chunk, boost::system::error_code& ec) {
         return detail::unless_allocation_fails(
             [&] { return json_.write_some(more, chunk.data(), chunk.size(), ec); },
-            [&]() -> std::size_t {
+            [&] -> std::size_t {
                 failure_ = errc::capacity;
                 ec = failure_.error();
                 return 0;
