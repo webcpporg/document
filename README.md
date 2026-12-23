@@ -41,7 +41,7 @@ a page, a Worker or Node: `Document.parse`, `get`, `set`, `push`, `splice`, `str
 `getDecimal`, `keysInRange`, `image`, `Document.open`, `StreamParser` and `free`.
 
 `<webcpp/document.hpp>` includes every public header, whose names are in the namespace
-`webcpp::document`. document needs Boost 1.92 or newer (Interprocess, MultiIndex, Decimal, System,
+`webcpp::document`. document needs Boost 1.93 or newer (Interprocess, MultiIndex, Decimal, System,
 Charconv, which reads and writes doubles, and JSON's parser) and webcpp's configuration, config. It runs natively, on emscripten, on
 wasm32-wasip2 and on wasm32-wasip3.
 
