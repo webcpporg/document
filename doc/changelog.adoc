@@ -16,6 +16,12 @@ of every version are on webcpp's index page.
 === Unreleased
 
 // tag::unreleased[]
+// end::unreleased[]
+
+[#document-changelog-0-1-0]
+=== webcpp 0.1.0
+
+// tag::0.1.0[]
 * *Breaking change:* Changed `owned` and `external` into aliases of `basic_owned<>` and
 `basic_external<>`, requiring `<webcpp/document/storage.hpp>` in place of forward declarations.
 * Added JSON documents with JavaScript key order, configurable storage types, handles, array
@@ -32,4 +38,4 @@ Asio readers and writers for sealed images in block pools.
 * Added reference-counted documents in shared memory with copy on write.
 * Added a JavaScript module with exact decimals, key ranges, images, streams and Workers.
 * Fixed shared WebAssembly builds with Boost.JSON and Boost.Charconv 1.93.
-// end::unreleased[]
+// end::0.1.0[]
